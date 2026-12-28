@@ -1,0 +1,2096 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎄 Подготовка к прокторингу — Основы педагогической деятельности</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/comfortaa@latest/cyrillic-400-normal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/comfortaa@latest/cyrillic-700-normal.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  :root {
+    --bg-1: #0f1e3d;
+    --bg-2: #1a2f5c;
+    --bg-3: #2d1b4e;
+    --card: rgba(255, 255, 255, 0.08);
+    --card-hover: rgba(255, 255, 255, 0.14);
+    --border: rgba(255, 255, 255, 0.15);
+    --text: #f5f0e8;
+    --text-dim: #b8b0a0;
+    --gold: #f4c542;
+    --red: #d94848;
+    --green: #4a9d6e;
+    --accent: #e8a87c;
+    --correct: #6bcf7f;
+    --wrong: #e85c5c;
+    --shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+  }
+  
+  html, body {
+    font-family: 'Comfortaa', system-ui, sans-serif;
+    background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-3) 50%, var(--bg-2) 100%);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+  
+  /* Снежинки */
+  .snowflakes {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+  .snowflake {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1em;
+    top: -10%;
+    animation: fall linear infinite;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+  }
+  @keyframes fall {
+    0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(110vh) translateX(50px) rotate(360deg); opacity: 0; }
+  }
+  
+  .app {
+    position: relative;
+    z-index: 2;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 20px 60px;
+  }
+  
+  header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 30px 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(244, 197, 66, 0.08) 0%, transparent 50%);
+    animation: glow 8s ease-in-out infinite;
+  }
+  @keyframes glow {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.2); opacity: 1; }
+  }
+  header h1 {
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 700;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    position: relative;
+  }
+  header p {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+    position: relative;
+  }
+  
+  /* Прогресс общий */
+  .overall-progress {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+    padding: 20px 25px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    backdrop-filter: blur(10px);
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .stat-item {
+    flex: 1;
+    min-width: 140px;
+    text-align: center;
+  }
+  .stat-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .progress-bar-wrap {
+    flex: 2;
+    min-width: 200px;
+  }
+  .progress-bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+    color: var(--text-dim);
+  }
+  .progress-bar {
+    height: 10px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green) 0%, var(--gold) 100%);
+    border-radius: 10px;
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 10px rgba(244, 197, 66, 0.5);
+  }
+  
+  /* Разделы */
+  .sections-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+  }
+  .section-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+  }
+  .section-card:hover {
+    background: var(--card-hover);
+    transform: translateY(-4px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    border-color: var(--gold);
+  }
+  .section-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 4px;
+    background: linear-gradient(90deg, var(--red), var(--gold), var(--green));
+  }
+  .section-icon {
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .section-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+  .section-desc {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    margin-bottom: 16px;
+    min-height: 40px;
+  }
+  .section-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .section-progress {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .mini-bar {
+    width: 60px;
+    height: 5px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  .mini-fill {
+    height: 100%;
+    background: var(--gold);
+    transition: width 0.4s ease;
+  }
+  
+  /* Экран квиза */
+  .quiz-screen {
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+  .quiz-screen.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .back-btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .back-btn:hover {
+    background: var(--card-hover);
+    border-color: var(--gold);
+  }
+  .quiz-title {
+    font-size: 1.1rem;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .quiz-counter {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    background: var(--card);
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  
+  .mode-toggle {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    background: var(--card);
+    padding: 6px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    width: fit-content;
+  }
+  .mode-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-dim);
+    padding: 8px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+  }
+  .mode-btn.active {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--accent) 100%);
+    color: var(--bg-1);
+    font-weight: 700;
+  }
+  
+  .question-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 30px;
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  .question-text {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 24px;
+    line-height: 1.6;
+    color: var(--text);
+  }
+  .question-hint {
+    font-size: 0.85rem;
+    color: var(--accent);
+    margin-bottom: 16px;
+    font-style: italic;
+  }
+  
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .option {
+    background: rgba(255, 255, 255, 0.04);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 18px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 0.95rem;
+    color: var(--text);
+    text-align: left;
+    font-family: inherit;
+    width: 100%;
+  }
+  .option:hover:not(.disabled) {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--gold);
+    transform: translateX(4px);
+  }
+  .option-marker {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--text-dim);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-top: 2px;
+    transition: all 0.2s;
+  }
+  .option.single .option-marker { border-radius: 50%; }
+  .option.selected {
+    background: rgba(244, 197, 66, 0.15);
+    border-color: var(--gold);
+  }
+  .option.selected .option-marker {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--bg-1);
+  }
+  .option.correct {
+    background: rgba(107, 207, 127, 0.18);
+    border-color: var(--correct);
+  }
+  .option.correct .option-marker {
+    background: var(--correct);
+    border-color: var(--correct);
+    color: white;
+  }
+  .option.wrong {
+    background: rgba(232, 92, 92, 0.18);
+    border-color: var(--wrong);
+  }
+  .option.wrong .option-marker {
+    background: var(--wrong);
+    border-color: var(--wrong);
+    color: white;
+  }
+  .option.disabled { cursor: default; }
+  
+  .controls {
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .btn {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--accent) 100%);
+    color: var(--bg-1);
+    border: none;
+    padding: 14px 28px;
+    border-radius: 14px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 15px rgba(244, 197, 66, 0.3);
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(244, 197, 66, 0.5);
+  }
+  .btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+  }
+  .btn-secondary {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    box-shadow: none;
+  }
+  .btn-secondary:hover {
+    background: var(--card-hover);
+    box-shadow: none;
+  }
+  
+  .feedback {
+    margin-top: 20px;
+    padding: 16px 20px;
+    border-radius: 14px;
+    font-size: 0.95rem;
+    display: none;
+    animation: slideDown 0.3s ease;
+  }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .feedback.show { display: block; }
+  .feedback.correct {
+    background: rgba(107, 207, 127, 0.15);
+    border: 1px solid var(--correct);
+    color: var(--correct);
+  }
+  .feedback.wrong {
+    background: rgba(232, 92, 92, 0.15);
+    border: 1px solid var(--wrong);
+    color: var(--wrong);
+  }
+  .feedback strong { display: block; margin-bottom: 4px; }
+  
+  /* Режим изучения (все вопросы) */
+  .study-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .study-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px;
+    backdrop-filter: blur(10px);
+  }
+  .study-item.mastered {
+    border-color: var(--correct);
+    background: rgba(107, 207, 127, 0.05);
+  }
+  .study-q {
+    font-weight: 600;
+    margin-bottom: 14px;
+    font-size: 1rem;
+  }
+  .study-q-num {
+    color: var(--gold);
+    margin-right: 6px;
+  }
+  .study-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .study-opt {
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+    border-left: 3px solid transparent;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+  .study-opt.is-correct {
+    border-left-color: var(--correct);
+    background: rgba(107, 207, 127, 0.1);
+  }
+  .study-opt .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    margin-left: 6px;
+    background: var(--correct);
+    color: white;
+    font-weight: 700;
+  }
+  
+  /* Результаты */
+  .results-screen {
+    text-align: center;
+    padding: 40px 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    backdrop-filter: blur(10px);
+  }
+  .results-icon {
+    font-size: 5rem;
+    margin-bottom: 20px;
+    animation: bounce 1s ease infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+  .results-score {
+    font-size: 3rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--gold), var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+  }
+  .results-text {
+    color: var(--text-dim);
+    margin-bottom: 30px;
+    font-size: 1.05rem;
+  }
+  .results-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: var(--bg-1); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+  
+  @media (max-width: 600px) {
+    .app { padding: 15px 12px 40px; }
+    header { padding: 20px 15px; }
+    .question-card { padding: 20px; }
+    .quiz-header { flex-direction: column; align-items: stretch; }
+    .quiz-title { text-align: center; }
+  }
+  
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="snowflakes" id="snowflakes"></div>
+
+<div class="app">
+  <header>
+    <h1>🎄 Подготовка к прокторингу</h1>
+    <p>Основы педагогической деятельности · Новогодний марафон знаний ✨</p>
+  </header>
+  
+  <!-- Главный экран -->
+  <div id="mainScreen">
+    <div class="overall-progress">
+      <div class="stat-item">
+        <span class="stat-value" id="totalMastered">0</span>
+        <span class="stat-label">Изучено</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value" id="totalQuestions">0</span>
+        <span class="stat-label">Всего вопросов</span>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-label">
+          <span>Общий прогресс</span>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value" id="accuracy">—</span>
+        <span class="stat-label">Точность</span>
+      </div>
+    </div>
+    
+    <div class="sections-grid" id="sectionsGrid"></div>
+    
+    <div style="text-align: center; margin-top: 20px;">
+      <button class="btn btn-secondary" id="resetBtn">🔄 Сбросить прогресс</button>
+    </div>
+  </div>
+  
+  <!-- Экран квиза -->
+  <div class="quiz-screen" id="quizScreen">
+    <div class="quiz-header">
+      <button class="back-btn" id="backBtn">← Назад</button>
+      <div class="quiz-title" id="quizTitle"></div>
+      <div class="quiz-counter" id="quizCounter"></div>
+    </div>
+    
+    <div class="mode-toggle">
+      <button class="mode-btn active" data-mode="quiz">🎯 Тест</button>
+      <button class="mode-btn" data-mode="study">📖 Изучение</button>
+    </div>
+    
+    <div id="quizContent"></div>
+  </div>
+</div>
+
+<script>
+// ==================== ДАННЫЕ ВОПРОСОВ ====================
+const SECTIONS = [
+  {
+    id: 'section1',
+    icon: '🎁',
+    title: 'Раздел 1. Введение в педагогическую деятельность',
+    desc: 'Итоговый тест по разделу: история педагогики, категории, процесс',
+    questions: [
+      {
+        q: 'Откуда ведёт своё происхождение термин "педагогика"?',
+        options: ['Античная Греция', 'Древний Рим', 'Древний Восток'],
+        correct: [0],
+        multi: false
+      },
+      {
+        q: 'К эффективности педагога НЕ относится:',
+        options: ['Культурно-просветительская деятельность', 'Деятельность обучения', 'Хозяйственная деятельность'],
+        correct: [2],
+        multi: false
+      },
+      {
+        q: 'В переводе с греческого "педагогика" означает:',
+        options: ['детовождение, воспитание, управление', 'искусство обучения', 'наука о развитии'],
+        correct: [0],
+        multi: false
+      },
+      {
+        q: 'Важной особенностью педагогического труда является:',
+        options: ['постоянное самообразование', 'постоянное взаимодействие с обучающимися', 'планирование учебно-воспитательной работы'],
+        correct: [1],
+        multi: false
+      },
+      {
+        q: 'Трудовые функции педагога и необходимые для их реализации уровень профессионального образования, опыт работы устанавливаются:',
+        options: ['Уставом образовательной организации', 'профессиональным стандартом', 'Федеральным государственным образовательным стандартом'],
+        correct: [1],
+        multi: false
+      },
+      {
+        q: 'Какие характеристики профессионально-педагогической деятельности относятся к функциональным компетенциям?',
+        options: [
+          'практическое использование теорий и понятий, способность и готовность оперировать знаниями',
+          'поведенческие умения в конкретных ситуациях',
+          'умения практической деятельности в сфере обучения, самообразования, в социальной сфере'
+        ],
+        correct: [2],
+        multi: false
+      },
+      {
+        q: 'Какие из перечисленных результатов обучения относятся к когнитивным компетенциям?',
+        options: [
+          'поведенческие умения в конкретных ситуациях',
+          'практическое использование теорий и понятий, способность и готовность оперировать знаниями',
+          'система личностных и профессиональных ценностей'
+        ],
+        correct: [1],
+        multi: false
+      },
+      {
+        q: 'Какие из перечисленных результатов обучения относятся к личностным компетенциям?',
+        options: [
+          'умения практической деятельности в сфере обучения, самообразования',
+          'практическое использование теорий и понятий',
+          'система личностных и профессиональных ценностей, а также позитивного мировоззрения'
+        ],
+        correct: [2],
+        multi: false
+      },
+      {
+        q: 'Аттестация учителей проводится с целью:',
+        options: [
+          'оценки эффективности педагогической деятельности',
+          'совершенствования теоретической подготовки учителя',
+          'выявление реального уровня и профессионального мастерства'
+        ],
+        correct: [2],
+        multi: false
+      },
+      {
+        q: 'Педагогика иногда рассматривается как наука и как:',
+        options: ['искусство', 'влечение', 'работа'],
+        correct: [0],
+        multi: false
+      },
+      {
+        q: 'Педагогика — это наука о:',
+        options: [
+          'подготовке педагога к работе в школе',
+          'психологических особенностях личности',
+          'воспитании, образовании и обучении человека'
+        ],
+        correct: [2],
+        multi: false
+      },
+      {
+        q: 'Предмет педагогики — это:',
+        options: [
+          'психологические особенности личности',
+          'все явления целенаправленного действия общества, направленные на развитие индивида',
+          'реальный устоявшийся педагогический процесс'
+        ],
+        correct: [1],
+        multi: false
+      },
+      {
+        q: 'Ведущая категория педагогики — это:',
+        options: ['воспитание', 'социализация', 'образование'],
+        correct: [0],
+        multi: false
+      },
+      {
+        q: 'Педагогический процесс — это:',
+        options: [
+          'организованное взаимодействие обучающегося и обучааемого с целью передачи социального опыта',
+          'формирование личностных качеств',
+          'процесс и результат усвоения социального опыта в виде системы знаний, умений, навыков'
+        ],
+        correct: [0],
+        multi: false
+      },
+      {
+        q: 'Образование — это:',
+        options: [
+          'формирование личностных качеств',
+          'процесс и результат усвоения социального опыта в виде системы знаний, умений, навыков, отношений',
+          'организованное взаимодействие обучающегося и обучающего с целью передачи социального опыта'
+        ],
+        correct: [1],
+        multi: false
+      },
+      {
+        q: 'Воспитание — это:',
+        options: [
+          'процесс целенаправленного влияния, обеспечивающий накопление человеком необходимого для жизни в обществе социального опыта и системы ценностей',
+          'развитие способностей и творческого потенциала человека',
+          'передача знаний, умений, навыков'
+        ],
+        correct: [0],
+        multi: false
+      },
+      {
+        q: 'Воспитательный процесс — это процесс:',
+        options: ['воздействия', 'решения', 'взаимодействия'],
+        correct: [2],
+        multi: false
+      },
+      {
+        q: 'Преподавание — это:',
+        options: [
+          'управление учебно-познавательной деятельностью обучающихся',
+          'передача педагогом системы знаний, умений, опыта деятельности',
+          'направление и усвоение в рамках отдельных познавательных задач'
+        ],
+        correct: [0],
+        multi: false
+      },
+      {
+        q: 'Учение — это:',
+        options: [
+          'специально организованное взаимодействие педагога и обучааемого',
+          'усвоение обучающимся опыта через его восприятие, осмысление, преобразование и использование',
+          'деятельность человека с какой-либо целью'
+        ],
+        correct: [1],
+        multi: false
+      },
+      {
+        q: 'Целенаправленный процесс внутреннего последовательного количественного и качественного изменения физических и духовных сил человека — это:',
+        options: ['воспитание', 'формирование', 'развитие'],
+        correct: [2],
+        multi: false
+      },
+      {
+        q: 'Преднамеренные контакты педагога с обучающимися с целью реализации задач обучения, воспитания, развития — это:',
+        options: ['педагогический процесс', 'управление учебно-воспитательным процессом', 'педагогическое взаимодействие'],
+        correct: [2],
+        multi: false
+      },
+      {
+        q: 'Целенаправленный процесс управляемого познания окружающего мира и освоения способов деятельности в рамках взаимодействия педагога с обучающимися — это:',
+        options: ['управление учебно-воспитательным процессом', 'педагогическое взаимодействие', 'обучение'],
+        correct: [2],
+        multi: false
+      },
+      {
+        q: 'С какой наукой НЕ связана педагогика?',
+        options: ['психология', 'ботаника', 'физиология'],
+        correct: [1],
+        multi: false
+      },
+      {
+        q: 'Отраслью педагогики НЕ является:',
+        options: ['история педагогики', 'стетика', 'социальная педагогика'],
+        correct: [1],
+        multi: false
+      },
+      {
+        q: 'Руководящие положения, основные правила, требования к процессу обучения, методам, приёмам, средствам и формам его организации — это:',
+        options: ['закономерности', 'законы', 'принципы'],
+        correct: [2],
+        multi: false
+      },
+      {
+        q: 'Необходимость передачи социального опыта возникла:',
+        options: [
+          'в результате создания классно-урочной системы',
+          'с появлением педагогических идей',
+          'одновременно с появлением общества'
+        ],
+        correct: [2],
+        multi: false
+      },
+      {
+        q: 'Основой для возникновения педагогики как науки явилась:',
+        options: ['психология', 'философия', 'антропология'],
+        correct: [1],
+        multi: false
+      },
+      {
+        q: 'Выделение педагогики в самостоятельную науку произошло в:',
+        options: ['Античную эпоху', 'XVII–XVIII вв.', 'эпоху Возрождения'],
+        correct: [1],
+        multi: false
+      },
+      {
+        q: 'Выдающийся мыслитель-гуманист, педагог, обосновавший классно-урочную систему и дидактические принципы — это:',
+        options: ['Дж. Локк', 'Ж.-Ж. Руссо', 'Я. А. Коменский', 'Д. Локк'],
+        correct: [2],
+        multi: false
+      },
+      {
+        q: 'Философ-просветитель, гуманист, основатель идей теории "свободного воспитания" и "педоцентризма" — это:',
+        options: ['Монтень', 'Ж.-Ж. Руссо', 'Дж. Локк', 'Ф. Фробель', 'Д. Дьюи'],
+        correct: [1],
+        multi: false
+      },
+      {
+        q: 'Русский педагог, писатель, основоположник научной педагогики в России — это:',
+        options: ['Л. Н. Толстой', 'К. Д. Ушинский', 'А. С. Макаренко'],
+        correct: [1],
+        multi: false
+      },
+      {
+        q: 'Какие теории оказали наибольшее влияние на развитие педагогики в XX в.?',
+        options: ['социологические теории', 'культурологические теории', 'теория развития личности'],
+        correct: [0],
+        multi: false
+      },
+      {
+        q: 'Обоснование процесса воспитания по схеме "стимул → реакция → подкрепление" содержится в педагогической теории:',
+        options: ['бихевиоризма', 'прагматизма', 'экзистенциализма'],
+        correct: [0],
+        multi: false
+      },
+      {
+        q: 'Практическая направленность и полезность обучения, преобладание в учебно-воспитательном процессе активности и самостоятельности обучающихся характерно для педагогической теории:',
+        options: ['неопозитивизма', 'прагматизма', 'бихевиоризма'],
+        correct: [1],
+        multi: false
+      },
+      {
+        q: 'Приоритет в образовательном процессе деятельности учения, обучающегося, которая исходит из его потребностей, интересов и способностей — это признак дидактической концепции:',
+        options: ['адаптивной', 'концепции взаимодействия', 'традиционной', 'педоцентрической'],
+        correct: [3],
+        multi: false
+      },
+      {
+        q: 'Определённая и научно аргументированная точка зрения на какой-либо предмет, явление, процесс, которая приводит к их особому пониманию, трактовке — это:',
+        options: ['концепция', 'теория', 'парадигма'],
+        correct: [0],
+        multi: false
+      },
+      {
+        q: 'Латинское слово "парадигма" означает:',
+        options: ['истинный пример, направление, модель', 'пример, истина'],
+        correct: [0],
+        multi: false
+      },
+      {
+        q: 'Появление компетентностной парадигмы образования является следствием:',
+        options: [
+          'запроса к образованию рынка труда',
+          'социально-культурных потребностей',
+          'развития научной педагогики'
+        ],
+        correct: [0],
+        multi: false
+      },
+      {
+        q: 'Решающая роль педагога в передаче знаний и осуществлении учебного процесса характерна для педагогической парадигмы:',
+        options: [
+          'традиционалистской (когнитивной, знаниевой)',
+          'компетентностной',
+          'личностно-ориентированной (гуманистической)'
+        ],
+        correct: [0],
+        multi: false
+      },
+      {
+        q: 'Признаком ключевых компетенций НЕ является:',
+        options: ['универсальный, надпредметный характер', 'деятельностный характер', 'профессиональная направленность'],
+        correct: [2],
+        multi: false
+      }
+    ]
+  },
+  {
+    id: 'section2',
+    icon: '🎅',
+    title: 'Раздел 2. Психологические основы',
+    desc: 'Итоговый тест: личность, темперамент, конфликты, мотивация, стресс',
+    questions: [
+      {
+        q: 'Что такое личность?',
+        options: [
+          'приобретённое в человеческом обществе особое качество индивида',
+          'совокупность всех человеческих качеств, свойств индивида',
+          'то же, что и индивидуальность'
+        ],
+        correct: [0],
+        multi: false
+      },
+      {
+        q: 'К какому фактору развития относится влияние педагогического процесса?',
+        options: ['социально-культурному', 'фактору активности личности', 'биологическому'],
+        correct: [0],
+        multi: false
+      },
+      {
+        q: 'От чего зависит темперамент человека?',
+        options: [
+          'от индивидуального опыта взаимодействия человека с окружающими',
+          'от стиля воспитания этого человека в детстве',
+          'от степени психического здоровья личности',
+          'от сочетания различных параметров нервной системы'
+        ],
+        correct: [3],
+        multi: false
+      },
+      {
+        q: 'Что такое способности?',
+        options: [
+          'особенности человека, от которых зависит приобретение знаний и умений',
+          'физические особенности, позволяющие легко выполнять какие-либо действия',
+          'генетически заданные характеристики человека'
+        ],
+        correct: [0],
+        multi: false
+      },
+      {
+        q: 'Что такое настроение?',
+        options: [
+          'длительное изменение общего эмоционального фона',
+          'кратковременная эмоциональная реакция'
+        ],
+        correct: [0],
+        multi: false
+      },
+      {
+        q: 'Что такое переключаемость внимания?',
+        options: [
+          'отбор человеком важной информации и игнорирование незначимой',
+          'сознательное и осмысленное перемещение внимания с одного объекта на другой',
+          'длительность привлечения внимания к одному и тому же объекту',
+          'количество объектов, которые охватываются вниманием одновременно'
+        ],
+        correct: [1],
+        multi: false
+      },
+      {
+        q: 'Пример произвольного запоминания:',
+        options: [
+          'Студент заучивает материал перед экзаменом',
+          'Человек долго помнит удивившее его название',
+          'Человек не стараясь запоминает маршрут'
+        ],
+        correct: [0],
+        multi: false
+      },
+      {
+        q: 'Установите соответствие между типами ведущей деятельности и возрастом: школьный возраст, подростковый возраст, взрослость, младший школьный возраст',
+        options: [
+          'Школьный возраст — учебная деятельность',
+          'Подростковый возраст — интимно-личностное общение',
+          'Взрослость — трудовая деятельность',
+          'Младший школьный возраст — учебная деятельность'
+        ],
+        correct: [0, 1, 2],
+        multi: true,
+        hint: 'Выберите все правильные соответствия'
+      },
+      {
+        q: 'Для какого возраста характерна болезненная чувствительность к внешней оценке?',
+        options: ['младшего школьного', 'дошкольного', 'подросткового'],
+        correct: [2],
+        multi: false
+      },
+      {
+        q: 'Какая особенность характерна для юношеского возраста?',
+        options: [
+          'Логическое запоминание начинает преобладать над механическим',
+          'Начинает преобладать дальняя временная перспектива',
+          'Стремление опираться на собственный жизненный опыт',
+          'Стремление создать собственную семью'
+        ],
+        correct: [1],
+        multi: false
+      },
+      {
+        q: 'Какая функция достигает оптимума к 40 годам?',
+        options: ['практическое мышление', 'понимание речевой информации', 'произвольное внимание'],
+        correct: [0],
+        multi: false
+      },
+      {
+        q: 'С развитием какого направления психологии связан переход от субъект-объектного к субъект-субъектному взаимодействию?',
+        options: ['гуманистическая психология', 'психология деятельности', 'психоанализ'],
+        correct: [0],
+        multi: false
+      },
+      {
+        q: 'Чем характеризуется субъект-субъектный тип взаимодействия?',
+        options: [
+          'Ведущая роль педагога в определении целей и методов обучения',
+          'Наличие двух взаимодействующих личностей: педагога и обучающегося',
+          'Сотрудничество двух равноправных субъектов'
+        ],
+        correct: [2],
+        multi: false
+      },
+      {
+        q: 'Каковы особенности класса как объекта управления (по Ю. К. Бабанскому)?',
+        options: ['выстраданность', 'скорость реакции', 'протестные реакции', 'многомерность'],
+        correct: [3],
+        multi: false
+      },
+      {
+        q: 'Назовите виды педагогического взаимодействия:',
+        options: ['соперничество', 'конкуренция', 'воздействие', 'сотрудничество', 'манипуляция', 'конфликт'],
+        correct: [0, 2, 3, 5],
+        multi: true,
+        hint: 'Выберите все виды взаимодействия'
+      },
+      {
+        q: 'Что такое предмет педагогического конфликта?',
+        options: [
+          'совокупность объективных и субъективных условий конфликта',
+          'то, за что конкретно ведётся борьба каждой из сторон',
+          'вся совокупность различий между оппонентами'
+        ],
+        correct: [1],
+        multi: false
+      },
+      {
+        q: 'Что является началом открытого периода конфликта?',
+        options: ['предконфликтная ситуация', 'инцидент', 'эскалация'],
+        correct: [1],
+        multi: false
+      },
+      {
+        q: 'Выберите одну из форм завершения конфликта:',
+        options: ['эскалация', 'затухание', 'остроконфликтная ситуация'],
+        correct: [1],
+        multi: false
+      },
+      {
+        q: 'Наиболее продуктивная стратегия педагога в конфликтной ситуации:',
+        options: [
+          'Уступка, так как обучающийся получает то, что для него значимо',
+          'Сотрудничество, так как полученный результат максимально устраивает обе стороны',
+          'Избегание, так как это помогает избежать стресса',
+          'Соперничество, так как это позволяет добиться своей цели'
+        ],
+        correct: [1],
+        multi: false
+      },
+      {
+        q: 'В чём особенность педагогического конфликта?',
+        options: [
+          'В динамике педагогического конфликта отсутствует латентный период',
+          'Педагог несёт профессиональную ответственность за разрешение конфликта',
+          'Обязательное вмешательство администрации в разрешение конфликта'
+        ],
+        correct: [1],
+        multi: false
+      },
+      {
+        q: 'Что такое учебная мотивация?',
+        options: [
+          'факторы, обусловливающие появление учебной активности',
+          'сравнение собственного результата с идеальным',
+          'единица целостного учебного процесса',
+          'интерпретация и отношение к результату деятельности'
+        ],
+        correct: [0],
+        multi: false
+      },
+      {
+        q: 'К какому виду мотивации относится интерес к самому процессу учёбы?',
+        options: ['на достижение успеха', 'социальная', 'внешняя', 'внутренняя'],
+        correct: [3],
+        multi: false
+      },
+      {
+        q: 'Какой фактор учебной мотивации связан с формированием самосознания, характера, способностей и т.п.?',
+        options: ['средовой', 'педагогический', 'возрастной', 'личностный'],
+        correct: [3],
+        multi: false
+      },
+      {
+        q: 'Что такое релевантность в системе повышения мотивации Келлера?',
+        options: [
+          'позитивные эмоции в процессе учёбы',
+          'настройка обучающегося на хороший результат в учёбе',
+          'важность информации для обучающегося',
+          'необходимость группы сверстников для повышения мотивации'
+        ],
+        correct: [2],
+        multi: false
+      },
+      {
+        q: 'Что такое рефлексия?',
+        options: [
+          'процесс самообучивания, соотношение К-реального и К-идеального',
+          'совокупность врождённых и приобретённых рефлекторных форм поведения',
+          'процесс самопознания, понимание собственных мыслей, чувств и т.п.'
+        ],
+        correct: [2],
+        multi: false
+      },
+      {
+        q: 'Одним из этапов рефлексии является:',
+        options: ['самооценка психологических ресурсов', 'регуляция сердечного ритма', 'осознание собственного состояния'],
+        correct: [2],
+        multi: false
+      },
+      {
+        q: 'Что такое стресс?',
+        options: [
+          'болезненное переживание трудных жизненных обстоятельств',
+          'защитная реакция организма в ответ на неблагоприятные изменения окружающей среды',
+          'внутриличностный конфликт, который проявляется в виде аффективной реакции'
+        ],
+        correct: [1],
+        multi: false
+      },
+      {
+        q: 'Какой стрессогенный фактор представлен в педагогической деятельности?',
+        options: [
+          'низкая оплата труда',
+          'публичность деятельности и общение',
+          'необходимость общаться с родителями учеников'
+        ],
+        correct: [1],
+        multi: false
+      },
+      {
+        q: 'Чем характеризуется фаза резистенции эмоционального выгорания?',
+        options: [
+          'исключением психических ресурсов, снижением эмоционального тонуса',
+          'попыткой оградить себя от неприятных впечатлений и контактов',
+          'появлением нервного напряжения перед общением с неприятными обучающимися'
+        ],
+        correct: [1],
+        multi: false
+      },
+      {
+        q: 'Одним из способов снятия эмоционального напряжения педагогом является:',
+        options: [
+          'снижение значимости собственной педагогической деятельности',
+          'разработка запасной стратегии достижения цели на случай неудачи',
+          'использование в решении проблемы словесно-логического мышления'
+        ],
+        correct: [2],
+        multi: false
+      }
+    ]
+  },
+  {
+    id: 'section3',
+    icon: '⛄',
+    title: 'Раздел 3. Дидактические основы',
+    desc: 'Тесты по теме 9–10: обучение, контроль, технологии, методы',
+    questions: [
+      {
+        q: 'Установление уровня усвоения учебного материала является функцией:',
+        options: [
+          'контрольно-оценочного компонента процесса обучения',
+          'государственного образовательного стандарта',
+          'педагогического процесса'
+        ],
+        correct: [0],
+        multi: false
+      },
+      {
+        q: 'Содержание образования определяют нормативные документы:',
+        options: [
+          'Закон РФ "Об образовании"',
+          'государственный образовательный стандарт',
+          'учебная программа'
+        ],
+        correct: [1],
+        multi: false
+      },
+      {
+        q: 'Выберите правильные высказывания:',
+        options: [
+          'дидактика изучает психологические аспекты учебной деятельности',
+          'дидактика выявляет закономерности процесса обучения',
+          'дидактика изучает специфику обучения конкретному предмету'
+        ],
+        correct: [1],
+        multi: false
+      },
+      {
+        q: 'Комплекс эмоционально-нравственных установок является составляющей:',
+        options: ['процесса обучения', 'метода обучения', 'содержания образования'],
+        correct: [0],
+        multi: false
+      },
+      {
+        q: 'Педагогические принципы характеризуют требования к:',
+        options: [
+          'обучающимся к процессу обучения и воспитания',
+          'результатам обучения'
+        ],
+        correct: [0],
+        multi: false
+      },
+      {
+        q: 'Прохождение в вузе итоговых экзаменационных процедур по итогам освоения дисциплин осуществляется в рамках:',
+        options: ['промежуточного контроля', 'итогового контроля', 'текущего контроля'],
+        correct: [1],
+        multi: false
+      },
+      {
+        q: 'Компонентом результатов обучения могут быть:',
+        options: ['знания', 'отметка'],
+        correct: [0],
+        multi: false
+      },
+      {
+        q: 'К методу обучения относится:',
+        options: [
+          'проведение фронтального опроса',
+          'изучение темы на основе освоения практических умений',
+          'освоение алгоритма решения задачи'
+        ],
+        correct: [0],
+        multi: false
+      },
+      {
+        q: 'Развитие навыков логического мышления относится к образовательной цели:',
+        options: ['развивающей', 'воспитательной', 'обучающей'],
+        correct: [0],
+        multi: false
+      },
+      {
+        q: 'Формирование способности добывать и перерабатывать информацию из источников является частью результатов обучения:',
+        options: ['метапредметных', 'предметных', 'личностных'],
+        correct: [0],
+        multi: false
+      },
+      {
+        q: 'Технологический подход к обучению был обоснован в:',
+        options: ['XVIII в.', 'XX в.', 'XVII в.', 'XIX в.'],
+        correct: [1],
+        multi: false
+      },
+      {
+        q: 'Значительный вклад в обоснование технологического подхода к обучению в отечественной педагогике внёс:',
+        options: ['Чернышев М. И.', 'Ушинский К. Д.', 'Беспалько В. П.', 'Энгельгардт Я. А.', 'Ян Амос Коменский'],
+        correct: [2],
+        multi: false
+      },
+      {
+        q: 'Использование в определённой последовательности совокупности взаимосвязанных процессов, методов, средств, которые позволяют получать из исходных материалов продукцию с заданными параметрами — это:',
+        options: ['методика', 'технология обучения', 'выполнение вида профессиональной деятельности', 'технология конкретной области деятельности человека'],
+        correct: [1],
+        multi: false
+      },
+      {
+        q: 'Технология обучения — это:',
+        options: [
+          'система взаимосвязанных и обусловленных педагогическими целями методов, приёмов, форм, средств обучения, гарантирующих достижение конкретных результатов в обучении',
+          'совокупность методических приёмов обучения, обеспечивающих решение конкретной дидактической задачи',
+          'совокупность последовательных этапов обучения',
+          'чёткий алгоритм обучающей деятельности педагога'
+        ],
+        correct: [0],
+        multi: false
+      },
+      {
+        q: 'К технологии обучения относятся:',
+        options: [
+          'комплекс обусловленных педагогическими целями методов, приёмов, форм, средств обучения',
+          'диагностика достигнутых результатов обучения',
+          'направленные на достижение цели алгоритмы педагогической деятельности',
+          'все перечисленные компоненты'
+        ],
+        correct: [3],
+        multi: false
+      },
+      {
+        q: 'К технологиям обучения, ориентированным на активизацию и интенсификацию учебной деятельности, относится класс технологий:',
+        options: [
+          'технологии программированного обучения',
+          'игровые технологии',
+          'умастические технологии',
+          'все вышеперечисленные технологии'
+        ],
+        correct: [3],
+        multi: false
+      },
+      {
+        q: 'Игровая технология относится к группе технологий, которые выделяются на основе:',
+        options: [
+          'демонстрирования учебного материала',
+          'личностной ориентированности образовательного процесса',
+          'эффективности управления образовательным процессом',
+          'активизации деятельности обучающихся'
+        ],
+        correct: [3],
+        multi: false
+      },
+      {
+        q: 'Технология обучения, которая предполагает создание под руководством учителя проблемных ситуаций и активную самостоятельную деятельность учащихся по их разрешению — это:',
+        options: ['технология проектного обучения', 'игровая технология', 'кейс-технология', 'технология проблемного обучения'],
+        correct: [3],
+        multi: false
+      },
+      {
+        q: 'Технологии интерактивного обучения развивают:',
+        options: ['художественное восприятие', 'практические навыки', 'интуицию', 'коммуникативные способности'],
+        correct: [3],
+        multi: false
+      },
+      {
+        q: 'В переводе с латинского слово "проект" означает:',
+        options: ['брошенный вперёд', 'продукт', 'программа'],
+        correct: [0],
+        multi: false
+      },
+      {
+        q: 'Роль учителя при реализации проекта:',
+        options: ['воспитатель', 'наблюдатель', 'участник реализации проекта', 'помощник, консультант, координатор'],
+        correct: [3],
+        multi: false
+      },
+      {
+        q: 'Целесообразен ли полный перевод всего образовательного процесса на проектное обучение?',
+        options: [
+          'нецелесообразно, данный метод лучше сочетать с традиционными методами обучения',
+          'целесообразно только в профессиональном обучении',
+          'данную технологию лучше применять в обучении взрослых',
+          'целесообразно, это повысит эффективность любого образовательного процесса'
+        ],
+        correct: [0],
+        multi: false
+      },
+      {
+        q: 'В переводе с английского слово "кейс-метод" означает:',
+        options: ['обучающая палка', 'обучающий диск', 'обучающий случай (ситуация)', 'обучающая игра'],
+        correct: [2],
+        multi: false
+      },
+      {
+        q: 'Интеллектуальное соревнование, развивающее умение активно отстаивать свои взгляды и суждения, относится к технологии:',
+        options: ['проекта', 'интерактивного обучения', 'дебатов', 'кейс-технологии'],
+        correct: [2],
+        multi: false
+      },
+      {
+        q: 'Дискуссия в рамках небольшой группы, во время которой происходит обмен мнениями — это технология:',
+        options: ['дебатов', 'заседания экспертной группы', 'форума', 'круглого стола'],
+        correct: [3],
+        multi: false
+      },
+      {
+        q: 'Дискуссия в рамках небольшой группы, где обсуждается намеченная проблема, затем излагаются позиции, при этом каждый выступает с сообщением — это технология:',
+        options: ['форума', 'заседания экспертной группы', 'дебатов', 'круглого стола'],
+        correct: [1],
+        multi: false
+      },
+      {
+        q: 'Групповая технология обучения предусматривает:',
+        options: [
+          'групповую, парную, индивидуальную форму организации учебной деятельности',
+          'групповую, парную, индивидуальную, коллективную формы организации учебной деятельности',
+          'групповую, парную, коллективную формы организации учебной деятельности',
+          'групповую, индивидуальную, коллективную формы организации учебной деятельности'
+        ],
+        correct: [1],
+        multi: false
+      },
+      {
+        q: 'К какой технологии относится обучение, при котором особое внимание уделяется "групповым целям" и успеху всей группы, что может быть достигнуто в результате самостоятельной работы каждого члена группы и постоянном взаимодействии с другими членами этой группы при работе над темой?',
+        options: ['технология обучения в сотрудничестве', 'проектное обучение', 'исследовательский метод', 'деловая игра'],
+        correct: [0],
+        multi: false
+      },
+      {
+        q: 'Цель технологии портфолио на уровне учебной дисциплины:',
+        options: [
+          'мониторинг отношения к учебной дисциплине',
+          'мониторинг освоения учебной дисциплины',
+          'мониторинг учебных достижений',
+          'все ответы правильные'
+        ],
+        correct: [3],
+        multi: false
+      },
+      {
+        q: 'Что означает аббревиатура "ИКТ"?',
+        options: [
+          'информационно-коммуникативные технологии',
+          'интернациональное коммуникативное решение',
+          'информационно-корпоративные технологии',
+          'информационно-познавательные технологии'
+        ],
+        correct: [0],
+        multi: false
+      },
+      {
+        q: 'Слово "мультимедиа" в переводе означает:',
+        options: ['электронные средства', 'много способов', 'мультифильм', 'технические средства'],
+        correct: [1],
+        multi: false
+      },
+      {
+        q: 'Совокупность средств, позволяющих одновременно использовать при обучении неподвижные изображения, видеофильмы, анимированные графические изображения, текст, речевое и звуковое сопровождение — это:',
+        options: ['учебно-методический комплекс', 'дидактическая игра', 'мультимедийные средства', 'электронные учебно-методические комплексы'],
+        correct: [2],
+        multi: false
+      },
+      {
+        q: 'Подготовка и передача информации обучааемому посредством компьютера — это:',
+        options: ['компьютерное обучение', 'метод проектов', 'традиционное обучение', 'игровое обучение'],
+        correct: [0],
+        multi: false
+      },
+      {
+        q: 'Процессы и методы поиска, сбора, хранения, обработки, предоставления, распространения информации на основе применения аппаратных и программных средств — это:',
+        options: ['информационный мониторинг', 'информационно-коммуникационные технологии', 'информационные технологии обучения', 'информационный процесс'],
+        correct: [2],
+        multi: false
+      },
+      {
+        q: 'Педагогические технологии, использующие специальные способы, программные и технические средства для работы с информацией — это:',
+        options: ['информационные технологии', 'информационные технологии обучения', 'компьютерное обучение'],
+        correct: [1],
+        multi: false
+      }
+    ]
+  },
+  {
+    id: 'section4',
+    icon: '🎆',
+    title: 'Раздел 4. Воспитание',
+    desc: 'Тест по теме 11: методы, принципы, направления воспитания',
+    questions: [
+      {
+        q: 'Какое из приведённых определений воспитания является наиболее точным:',
+        options: [
+          'целенаправленный процесс организации и стимуляции активной деятельности развивающейся личности по овладению общественным опытом',
+          'процесс подготовки детей к трудовой деятельности в обществе',
+          'целенаправленное воздействие педагога на сознание и поведение детей',
+          'деятельность педагога по передаче подрастающему поколению общественного опыта'
+        ],
+        correct: [0],
+        multi: false
+      },
+      {
+        q: 'Как называются руководящие положения, требования к воспитательному процессу:',
+        options: ['методика воспитания', 'концепция воспитания', 'закономерности воспитания', 'принципы воспитания'],
+        correct: [3],
+        multi: false
+      },
+      {
+        q: 'Социализация — это:',
+        options: [
+          'приспособление человека к требованиям общества',
+          'взаимодействие человека и общества',
+          'общественное воспитание',
+          'развитие и саморазвитие человека'
+        ],
+        correct: [0],
+        multi: false
+      },
+      {
+        q: 'Методы воспитания — это:',
+        options: [
+          'алгоритмы построения процесса воспитания',
+          'наборы приёмов воспитания',
+          'формы организации активности воспитанников',
+          'способы профессионального взаимодействия педагога и детей с целью решения воспитательных задач'
+        ],
+        correct: [3],
+        multi: false
+      },
+      {
+        q: 'Личностно-ориентированное обучение исходит из того, что:',
+        options: [
+          'ребёнок есть субъект воспитательного взаимодействия',
+          'ребёнок есть единый преобразователь себя и своего внутреннего мира',
+          'ребёнок есть объект воспитательного воздействия',
+          'все ответы верны'
+        ],
+        correct: [0],
+        multi: false
+      },
+      {
+        q: 'Умственное воспитание направлено на:',
+        options: [
+          'формирование ценностного отношения к труду',
+          'формирование культуры интеллектуальной деятельности',
+          'формирование нравственных качеств личности',
+          'выработку у воспитанников способности воспринимать, правильно понимать, ценить и создавать прекрасное'
+        ],
+        correct: [1],
+        multi: false
+      },
+      {
+        q: 'Кто из отечественных педагогов обосновал принцип воспитания в коллективе и через коллектив?',
+        options: ['Макаренко А. С.', 'Крупская Н. К.', 'Ушинский К. Д.', 'Коменский Я. А.'],
+        correct: [0],
+        multi: false
+      },
+      {
+        q: 'Какой принцип проявляется при совместных целенаправленных усилиях семьи, школы, общественности в процессе воспитания?',
+        options: [
+          'единства воспитательных требований',
+          'субъектности',
+          'индивидуального подхода',
+          'гуманистической направленности'
+        ],
+        correct: [0],
+        multi: false
+      },
+      {
+        q: 'Для какого принципа воспитания характерна опора на личные качества воспитанника, его ценностные ориентации, жизненный опыт:',
+        options: [
+          'учёта индивидуальных и возрастных особенностей',
+          'личностной направленности',
+          'стимулирования активности',
+          'общественной направленности'
+        ],
+        correct: [1],
+        multi: false
+      },
+      {
+        q: 'Что из перечисленного является признаком результативности процесса воспитания:',
+        options: [
+          'формирование у обучающихся общеучебных умений и навыков',
+          'понимание педагогом сущности процесса воспитания',
+          'совершенствование обучающимися знаний о практической деятельности',
+          'знание и соблюдение обучающимися норм и правил поведения'
+        ],
+        correct: [3],
+        multi: false
+      },
+      {
+        q: 'Чем должен руководствоваться педагог при осуществлении воспитательной работы с семьёй:',
+        options: [
+          'принципами воспитания',
+          'требованиями школьной администрации',
+          'советами более опытных коллег'
+        ],
+        correct: [0],
+        multi: false
+      },
+      {
+        q: 'Какое из требований относится к принципу опоры на положительное в человеке в его воспитании:',
+        options: [
+          'поощрять соблюдение воспитанником норм и правил поведения',
+          'способствовать формированию воли воспитанника',
+          'вести постоянную борьбу с вредными привычками воспитанника',
+          'выявлять в воспитаннике положительные качества, опираясь на них при формировании других недостаточно сформированных качеств'
+        ],
+        correct: [3],
+        multi: false
+      },
+      {
+        q: 'В рамках экологического воспитания осуществляется:',
+        options: [
+          'развитие экологического мышления',
+          'развитие бережного и ответственного отношения к природе',
+          'формирование знаний о своих правах, обязанностях и ответственности за их соблюдение',
+          'совершенствование в воспитанниках способности воспринимать, создавать и ценить прекрасное'
+        ],
+        correct: [1],
+        multi: false
+      },
+      {
+        q: 'В рамках патриотического воспитания осуществляется:',
+        options: [
+          'развитие экологического мышления',
+          'развитие понимания ценности природы на земле',
+          'формирование добросовестного отношения к трудовой деятельности',
+          'формирование у воспитанников ответственного отношения к своему народу и Отечеству'
+        ],
+        correct: [3],
+        multi: false
+      },
+      {
+        q: 'В рамках трудового воспитания осуществляется:',
+        options: [
+          'формирование добросовестного отношения к трудовой деятельности',
+          'формирование у воспитанников ответственного отношения к семье',
+          'развитие экологического мышления',
+          'совершенствование в воспитанниках способности воспринимать, создавать и ценить прекрасное'
+        ],
+        correct: [0],
+        multi: false
+      },
+      {
+        q: 'В рамках физического воспитания осуществляется:',
+        options: [
+          'формирование у воспитанников ответственного отношения к семье',
+          'совершенствование в воспитанниках способности воспринимать, создавать и ценить прекрасное',
+          'развитие понимания непреходящей ценности природы на земле',
+          'развитие ценностного отношения к здоровью, забота о сохранении работоспособности, силы, выносливости'
+        ],
+        correct: [3],
+        multi: false
+      },
+      {
+        q: 'К методу воспитания, основанному на подражании, относится:',
+        options: ['положительный пример', 'одобрение', 'требование', 'убеждение'],
+        correct: [0],
+        multi: false
+      },
+      {
+        q: 'К методам стимулирования относится:',
+        options: ['положительный пример', 'воспитывающая ситуация', 'упражнение, приучение', 'наказание, поощрение'],
+        correct: [3],
+        multi: false
+      },
+      {
+        q: 'К какому воспитательному методу относятся приёмы благодарности, одобрения, награды:',
+        options: ['метод наказания', 'метод соревнования', 'метод убеждения', 'метод поощрения'],
+        correct: [3],
+        multi: false
+      },
+      {
+        q: 'Какой приём относится к методу прямого педагогического требования:',
+        options: ['упор на имя', 'приказ', 'совет'],
+        correct: [1],
+        multi: false
+      },
+      {
+        q: 'Какой приём относится к методу косвенного педагогического требования:',
+        options: ['совет', 'приказ', 'замечание'],
+        correct: [0],
+        multi: false
+      }
+    ]
+  }
+];
+
+// ==================== СОСТОЯНИЕ ====================
+const STORAGE_KEY = 'pedagogy_quiz_progress_v1';
+let state = {
+  currentSection: null,
+  currentMode: 'quiz',
+  currentQuestionIdx: 0,
+  selectedAnswers: [],
+  answered: false,
+  sectionResults: {}, // {sectionId: {mastered: Set, attempts: {qIdx: {correct, wrong}}}}
+  quizHistory: [] // {sectionId, qIdx, correct: bool}
+};
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      state.sectionResults = parsed.sectionResults || {};
+      state.quizHistory = parsed.quizHistory || [];
+    }
+  } catch(e) { console.warn('Load error', e); }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      sectionResults: state.sectionResults,
+      quizHistory: state.quizHistory
+    }));
+  } catch(e) { console.warn('Save error', e); }
+}
+
+function getSectionResult(sectionId) {
+  if (!state.sectionResults[sectionId]) {
+    state.sectionResults[sectionId] = { mastered: [], attempts: {} };
+  }
+  return state.sectionResults[sectionId];
+}
+
+// ==================== СНЕЖИНКИ ====================
+function createSnowflakes() {
+  const container = document.getElementById('snowflakes');
+  const flakes = ['❄', '❅', '❆', '✦', '✧', '✶'];
+  for (let i = 0; i < 35; i++) {
+    const s = document.createElement('div');
+    s.className = 'snowflake';
+    s.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+    s.style.left = Math.random() * 100 + '%';
+    s.style.fontSize = (Math.random() * 1.2 + 0.6) + 'em';
+    s.style.animationDuration = (Math.random() * 15 + 10) + 's';
+    s.style.animationDelay = Math.random() * 15 + 's';
+    s.style.opacity = Math.random() * 0.5 + 0.3;
+    container.appendChild(s);
+  }
+}
+
+// ==================== РЕНДЕР ГЛАВНОГО ЭКРАНА ====================
+function renderMain() {
+  const grid = document.getElementById('sectionsGrid');
+  grid.innerHTML = '';
+  
+  let totalQ = 0, totalMastered = 0;
+  
+  SECTIONS.forEach(sec => {
+    const result = getSectionResult(sec.id);
+    const masteredCount = result.mastered.length;
+    const total = sec.questions.length;
+    totalQ += total;
+    totalMastered += masteredCount;
+    const percent = total ? Math.round(masteredCount / total * 100) : 0;
+    
+    const card = document.createElement('div');
+    card.className = 'section-card';
+    card.innerHTML = `
+      <span class="section-icon">${sec.icon}</span>
+      <div class="section-title">${sec.title}</div>
+      <div class="section-desc">${sec.desc}</div>
+      <div class="section-meta">
+        <span>${total} вопросов</span>
+        <div class="section-progress">
+          <div class="mini-bar"><div class="mini-fill" style="width: ${percent}%"></div></div>
+          <span>${masteredCount}/${total}</span>
+        </div>
+      </div>
+    `;
+    card.onclick = () => openSection(sec.id);
+    grid.appendChild(card);
+  });
+  
+  document.getElementById('totalQuestions').textContent = totalQ;
+  document.getElementById('totalMastered').textContent = totalMastered;
+  const totalPercent = totalQ ? Math.round(totalMastered / totalQ * 100) : 0;
+  document.getElementById('progressPercent').textContent = totalPercent + '%';
+  document.getElementById('progressFill').style.width = totalPercent + '%';
+  
+  // Точность
+  if (state.quizHistory.length > 0) {
+    const correctCount = state.quizHistory.filter(h => h.correct).length;
+    const acc = Math.round(correctCount / state.quizHistory.length * 100);
+    document.getElementById('accuracy').textContent = acc + '%';
+  } else {
+    document.getElementById('accuracy').textContent = '—';
+  }
+}
+
+// ==================== ОТКРЫТИЕ РАЗДЕЛА ====================
+function openSection(sectionId) {
+  state.currentSection = sectionId;
+  state.currentQuestionIdx = 0;
+  state.selectedAnswers = [];
+  state.answered = false;
+  
+  document.getElementById('mainScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.add('active');
+  
+  const sec = SECTIONS.find(s => s.id === sectionId);
+  document.getElementById('quizTitle').textContent = sec.title;
+  
+  // Сброс режима
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector('.mode-btn[data-mode="quiz"]').classList.add('active');
+  state.currentMode = 'quiz';
+  
+  renderQuestion();
+}
+
+function closeSection() {
+  document.getElementById('mainScreen').classList.remove('hidden');
+  document.getElementById('quizScreen').classList.remove('active');
+  state.currentSection = null;
+  renderMain();
+}
+
+// ==================== РЕНДЕР ВОПРОСА ====================
+function renderQuestion() {
+  const sec = SECTIONS.find(s => s.id === state.currentSection);
+  const q = sec.questions[state.currentQuestionIdx];
+  
+  document.getElementById('quizCounter').textContent = 
+    `Вопрос ${state.currentQuestionIdx + 1} из ${sec.questions.length}`;
+  
+  const content = document.getElementById('quizContent');
+  
+  if (state.currentMode === 'study') {
+    renderStudyMode(content, sec);
+    return;
+  }
+  
+  state.selectedAnswers = [];
+  state.answered = false;
+  
+  const markers = 'АБВГДЕЖЗИК';
+  
+  content.innerHTML = `
+    <div class="question-card">
+      ${q.hint ? `<div class="question-hint">💡 ${q.hint}</div>` : ''}
+      <div class="question-text">${q.q}</div>
+      <div class="options-list" id="optionsList">
+        ${q.options.map((opt, i) => `
+          <button class="option ${q.multi ? 'multi' : 'single'}" data-idx="${i}">
+            <span class="option-marker">${markers[i]}</span>
+            <span>${opt}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div class="feedback" id="feedback"></div>
+    </div>
+    <div class="controls">
+      <button class="btn btn-secondary" id="showAnswerBtn">👁 Показать ответ</button>
+      <button class="btn" id="checkBtn" disabled>Проверить</button>
+      <button class="btn btn-secondary" id="nextBtn" style="display:none">Далее →</button>
+    </div>
+  `;
+  
+  // Обработчики
+  document.querySelectorAll('.option').forEach(opt => {
+    opt.onclick = () => handleOptionClick(parseInt(opt.dataset.idx), q);
+  });
+  
+  document.getElementById('checkBtn').onclick = () => checkAnswer(q);
+  document.getElementById('nextBtn').onclick = () => nextQuestion();
+  document.getElementById('showAnswerBtn').onclick = () => {
+    revealAnswer(q);
+  };
+}
+
+function handleOptionClick(idx, q) {
+  if (state.answered) return;
+  
+  if (q.multi) {
+    const pos = state.selectedAnswers.indexOf(idx);
+    if (pos >= 0) state.selectedAnswers.splice(pos, 1);
+    else state.selectedAnswers.push(idx);
+  } else {
+    state.selectedAnswers = [idx];
+  }
+  
+  document.querySelectorAll('.option').forEach((opt, i) => {
+    opt.classList.toggle('selected', state.selectedAnswers.includes(i));
+  });
+  
+  document.getElementById('checkBtn').disabled = state.selectedAnswers.length === 0;
+}
+
+function checkAnswer(q) {
+  state.answered = true;
+  
+  const userSet = new Set(state.selectedAnswers);
+  const correctSet = new Set(q.correct);
+  
+  const isCorrect = userSet.size === correctSet.size && 
+                    [...correctSet].every(c => userSet.has(c));
+  
+  document.querySelectorAll('.option').forEach((opt, i) => {
+    opt.classList.add('disabled');
+    if (correctSet.has(i)) opt.classList.add('correct');
+    if (userSet.has(i) && !correctSet.has(i)) opt.classList.add('wrong');
+  });
+  
+  const feedback = document.getElementById('feedback');
+  feedback.classList.add('show');
+  if (isCorrect) {
+    feedback.className = 'feedback correct show';
+    feedback.innerHTML = '<strong>🎉 Верно!</strong>Отличная работа, продолжайте в том же духе!';
+  } else {
+    feedback.className = 'feedback wrong show';
+    const correctTexts = q.correct.map(i => q.options[i]).join('; ');
+    feedback.innerHTML = `<strong>❌ Не совсем так</strong>Правильный ответ: ${correctTexts}`;
+  }
+  
+  // Сохраняем результат
+  const result = getSectionResult(state.currentSection);
+  if (isCorrect) {
+    if (!result.mastered.includes(state.currentQuestionIdx)) {
+      result.mastered.push(state.currentQuestionIdx);
+    }
+  }
+  if (!result.attempts[state.currentQuestionIdx]) {
+    result.attempts[state.currentQuestionIdx] = { correct: 0, wrong: 0 };
+  }
+  if (isCorrect) result.attempts[state.currentQuestionIdx].correct++;
+  else result.attempts[state.currentQuestionIdx].wrong++;
+  
+  state.quizHistory.push({
+    sectionId: state.currentSection,
+    qIdx: state.currentQuestionIdx,
+    correct: isCorrect
+  });
+  // Ограничим историю
+  if (state.quizHistory.length > 500) state.quizHistory = state.quizHistory.slice(-500);
+  
+  saveState();
+  
+  document.getElementById('checkBtn').style.display = 'none';
+  document.getElementById('showAnswerBtn').style.display = 'none';
+  document.getElementById('nextBtn').style.display = 'inline-block';
+}
+
+function revealAnswer(q) {
+  state.answered = true;
+  document.querySelectorAll('.option').forEach((opt, i) => {
+    opt.classList.add('disabled');
+    if (q.correct.includes(i)) opt.classList.add('correct');
+  });
+  const feedback = document.getElementById('feedback');
+  const correctTexts = q.correct.map(i => q.options[i]).join('; ');
+  feedback.className = 'feedback correct show';
+  feedback.innerHTML = `<strong>💡 Правильный ответ:</strong>${correctTexts}`;
+  
+  document.getElementById('checkBtn').style.display = 'none';
+  document.getElementById('showAnswerBtn').style.display = 'none';
+  document.getElementById('nextBtn').style.display = 'inline-block';
+}
+
+function nextQuestion() {
+  const sec = SECTIONS.find(s => s.id === state.currentSection);
+  if (state.currentQuestionIdx < sec.questions.length - 1) {
+    state.currentQuestionIdx++;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    showResults();
+  }
+}
+
+// ==================== РЕЖИМ ИЗУЧЕНИЯ ====================
+function renderStudyMode(content, sec) {
+  content.innerHTML = `
+    <div class="study-list">
+      ${sec.questions.map((q, qi) => {
+        const result = getSectionResult(state.currentSection);
+        const mastered = result.mastered.includes(qi);
+        return `
+          <div class="study-item ${mastered ? 'mastered' : ''}">
+            <div class="study-q">
+              <span class="study-q-num">${qi + 1}.</span>
+              ${q.q}
+              ${mastered ? ' <span style="color: var(--correct); font-size: 0.85rem;">✓ Изучено</span>' : ''}
+            </div>
+            <div class="study-options">
+              ${q.options.map((opt, i) => `
+                <div class="study-opt ${q.correct.includes(i) ? 'is-correct' : ''}">
+                  ${opt}
+                  ${q.correct.includes(i) ? '<span class="badge">верно</span>' : ''}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+    <div style="text-align: center; margin-top: 20px;">
+      <button class="btn" onclick="switchToQuizMode()">🎯 Перейти к тесту</button>
+    </div>
+  `;
+}
+
+function switchToQuizMode() {
+  state.currentMode = 'quiz';
+  state.currentQuestionIdx = 0;
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector('.mode-btn[data-mode="quiz"]').classList.add('active');
+  renderQuestion();
+}
+
+// ==================== РЕЗУЛЬТАТЫ ====================
+function showResults() {
+  const sec = SECTIONS.find(s => s.id === state.currentSection);
+  const result = getSectionResult(state.currentSection);
+  const percent = Math.round(result.mastered.length / sec.questions.length * 100);
+  
+  let icon = '🎄', text = 'Хорошая работа! Продолжайте подготовку.';
+  if (percent === 100) { icon = '🏆'; text = 'Великолепно! Все вопросы изучены!'; }
+  else if (percent >= 70) { icon = '🎁'; text = 'Отличный результат! Осталось совсем немного.'; }
+  else if (percent >= 40) { icon = '⛄'; text = 'Неплохо! Повторите сложные вопросы.'; }
+  else { icon = '🎅'; text = 'Есть над чем поработать. Не сдавайтесь!'; }
+  
+  document.getElementById('quizContent').innerHTML = `
+    <div class="results-screen">
+      <div class="results-icon">${icon}</div>
+      <div class="results-score">${percent}%</div>
+      <div class="results-text">${text}<br>Изучено: ${result.mastered.length} из ${sec.questions.length} вопросов</div>
+      <div class="results-actions">
+        <button class="btn" onclick="restartSection()">🔄 Пройти ещё раз</button>
+        <button class="btn btn-secondary" onclick="closeSection()">← К разделам</button>
+      </div>
+    </div>
+  `;
+}
+
+function restartSection() {
+  state.currentQuestionIdx = 0;
+  renderQuestion();
+}
+
+// ==================== ИНИЦИАЛИЗАЦИЯ ====================
+document.getElementById('backBtn').onclick = closeSection;
+document.querySelectorAll('.mode-btn').forEach(btn => {
+  btn.onclick = () => {
+    const mode = btn.dataset.mode;
+    if (mode === state.currentMode) return;
+    state.currentMode = mode;
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    if (mode === 'study') {
+      const sec = SECTIONS.find(s => s.id === state.currentSection);
+      renderStudyMode(document.getElementById('quizContent'), sec);
+    } else {
+      state.currentQuestionIdx = 0;
+      renderQuestion();
+    }
+  };
+});
+
+document.getElementById('resetBtn').onclick = () => {
+  if (confirm('Сбросить весь прогресс? Это действие нельзя отменить.')) {
+    state.sectionResults = {};
+    state.quizHistory = [];
+    saveState();
+    renderMain();
+  }
+};
+
+loadState();
+createSnowflakes();
+renderMain();
+</script>
+</body>
+</html>
